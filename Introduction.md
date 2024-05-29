@@ -1,7 +1,5 @@
 # Welcome to TheWebSolver Pipeline 🚧
 
-## Introduction
-
 TheWebSolver Pipeline library follows the 🔗 Chain of Responsibility Design Pattern 🔗 to handle the given subject/request using pipes. The pipeline can accept any subject type, passes it through provided pipes and return the updated subject back.
 
 ## Installation (via Composer)

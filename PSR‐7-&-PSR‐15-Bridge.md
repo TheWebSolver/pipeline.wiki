@@ -49,7 +49,7 @@ class RequestHandler implements RequestHandlerInterface {
 
 		return (new Pipeline())
 			->use($request, $this) // Passed to "MiddlewareInterface::process()" method.
-			->send(subject: $response)
+			->send(subject: new Response())
 			->through(pipes: $middlewares)
 			->thenReturn();
 	}

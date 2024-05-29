@@ -8,10 +8,12 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use TheWebSolver\Codegarage\Lib\PipeInterface;
 use TheWebSolver\Codegarage\Lib\PipelineBridge;
 
+
 class RequestHandler implements RequestHandlerInterface {
-	/** @var array<Closure|MiddlewareInterface> */
+	/** @var array<PipeInterface> */
 	protected array $middlewares;
 
 	public function addMiddleware(Closure|MiddlewareInterface $middleware) {
@@ -19,9 +21,6 @@ class RequestHandler implements RequestHandlerInterface {
 	}
 
 	public function handle( ServerRequestInterface $request ): ResponseInterface {
-		// Concrete that implements "ResponseInterface".
-		$response = new Response();
-
 		// Middleware that uses previous response as required.
 		$middleware = function(
 			ServerRequestInterface $request,
@@ -30,6 +29,7 @@ class RequestHandler implements RequestHandlerInterface {
 			$previousResponse = $request->getAttribute(PipelineBridge::MIDDLEWARE_RESPONSE);
 
 			return '/app/route/' !== $request->getRequestTarget()
+                                // Your project Concrete that implements "ResponseInterface".
 				? new Response(status: 404)
 				: $previousResponse->withStatus(code: 200);
 		};

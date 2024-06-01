@@ -74,3 +74,41 @@ $handler->add(
 // Get the final response.
 $response = $handler->handle(ServerRequestFactory::fromGlobals());
 ```
+
+## How it is implemented
+The pipeline bridge follows [Queue Based Request Handler](https://www.php-fig.org/psr/psr-15/meta/#decoration-based-request-handler) design principle. This approach expects the main handler to stack all middlewares, pipe it through the pipeline, and get the final response. This behavior can be achieved with setter method like: `Handler::add()` or `Handler::addMiddleware()`. This makes the main handler:
+- agnostic of the PSR-7 implementation currently being used by the application.
+- provide separation of concern between all stacked middlewares as they do not know each other's composition.
+- process and get response in order the middlewares we stacked.
+- provide better Developer Experience (DX) as well as loose coupling. Developer implements how fallback should work, how exceptions are handled and what the final response should be.
+- friction-less. It does not have a lot of moving parts. Everything is composed, handled, and executed from within the main handler's `::handle()` method.
+
+### Bridge
+The Pipe is designed in a way that bridges between the Pipeline and Middleware processing. The response captured when pipe is executed is forwarded to the next middleware in the pipeline queue. The [double pass approach](https://www.php-fig.org/psr/psr-15/meta/#51-double-pass) is implemented where each middleware is assigned an internal Request Handler whose only job is to return that response whenever `$handler->handle($request)` is executed inside `MiddlewareInterface::process()` method.
+
+It is designed in a similar way as described in [Decoration Based Request Handler](https://www.php-fig.org/psr/psr-15/meta/#decoration-based-request-handler) (see codes where `$responsePrototype` and `$innerHandler` is created) but works in a different way. In our case, bridging follows below semantics:
+1. `$responsePrototype` will be the subject that is being sent through various pipes.
+2. `$innerHandler` will be an anonymous class implementing `RequestHandlerInterface` that accepts the `$responsePrototype` as its constructor arg.
+3. Whenever pipe is executed, internally it invokes `MiddlewareInterface::process()` passing:
+	- the `$request` sent to the pipeline using `Pipeline::use()` method, and
+	- the newly instantiated `$innerHandler` whose only job is to return the response, which in our case will be the subject being sent through pipes.
+
+> The `Pipeline::use()` optionally accepts a second argument. It must be a concrete classname that implements `RequestHandlerInterface` and can accept the `$responsePrototype` via it's constructor. This is done so you can bring your own internal Request Handler (whatever the case may be).
+
+> We use `MockHandler` class inside [PsrStubs](Tests/Stub/PsrStubs.php) for testing purposes. See [BridgeTest::testPSRBridge()](Tests/BridgeTest.php) method.
+
+### Adapter
+Sometimes your app may be using `Request/Middleware/Response` design system but may not be compatible with PSR-15 implementation. In such case, Pipeline Bridge also accepts Middleware Adapter that follows the same design and/or signature. This middleware adapter also accepts a Closure instance that has same method signature.
+
+> Here, incompatible means covariance/contra-variance issue, completely different parameter type hinting, and/or return type hinting. But it has the exact same number of parameters: `$request` & `$handler`.
+
+In such a case, there is a setter method in Pipeline Bridge:
+
+```php
+PipelineBridge::setMiddlewareAdapter(
+	interface: MiddlewareAdapterInterface::class,
+	className: MiddlewareAdapter::class
+);
+```
+
+See [PsrStubs](Tests/Stub/PsrStubs.php) file to learn more & [BridgeTest::testPSRBridge()](Tests/BridgeTest.php) method to learn how it is implemented.

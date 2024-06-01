@@ -1,5 +1,5 @@
 ## Intent
-Pipeline intents on assisting you with PSR-15 implementation of Request Hander and Middleware as a [Queue based Request Handler](https://www.php-fig.org/psr/psr-15/meta/#queue-based-request-handler). The approach is expected to work on the following scenario:
+Pipeline intents on assisting you with PSR-15 (or [Similar](#adapter)) implementation of Request Hander and Middleware as a [Queue based Request Handler](https://www.php-fig.org/psr/psr-15/meta/#queue-based-request-handler). The approach is expected to work on the following scenario:
 - The Request Handler's implementing concrete class have a `Handler::add($middleware)` method (or similar method name) to collect middlewares and stack it.
 - Inside `Handler::handle()` method, the Pipeline Bridge is used to transform the stacked middlewares into pipes.
 - The Pipeline API can then be initialized. Keep in mind to pass the _**`$request`**_ to pipeline's `Pipeline::use()` method. The subject to send to pipeline will obviously be an initial response instance.

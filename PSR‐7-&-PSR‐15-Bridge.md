@@ -8,7 +8,7 @@ Pipeline intents on assisting you with PSR-15 implementation of Request Hander a
 
 ## How to implement?
 
-### Gist
+### Main Request Handler
 The `TheWebSolver\Codegarage\Lib\PipelineBridge` seamlessly handles middlewares coming to the Request Handler, piping through the pipeline and getting the response back.
 
 In `MainHandler.php` file:
@@ -48,7 +48,7 @@ class MainHandler implements RequestHandlerInterface {
 }
 ```
 
-In your application bootstrap file:
+### Application Bootstrap
 
 ```php
 // Fallback Action that accepts pipeline response as second argument. This implementation

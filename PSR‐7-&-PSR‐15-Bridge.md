@@ -95,7 +95,7 @@ It is designed in a similar way as described in [Decoration Based Request Handle
 
 > The `Pipeline::use()` optionally accepts a second argument. It must be a concrete classname that implements `RequestHandlerInterface` and can accept the `$responsePrototype` via it's constructor. This is done so you can bring your own internal Request Handler (whatever the case may be).
 
-> We use `MockHandler` class inside [PsrStubs](../../blob/main/Tests/Stub/PsrStubs.php) for testing purposes. See [BridgeTest::testPSRBridge()](../../blob/main/Tests/BridgeTest.php) method.
+> We use `MockHandler` class inside [PsrStubs](../blob/main/Tests/Stub/PsrStubs.php) for testing purposes. See [BridgeTest::testPSRBridge()](../blob/main/Tests/BridgeTest.php) method.
 
 ### Adapter
 Sometimes your app may be using `Request/Middleware/Response` design system but may not be compatible with PSR-15 implementation. In such case, Pipeline Bridge also accepts Middleware Adapter that follows the same design and/or signature. This middleware adapter also accepts a Closure instance that has same method signature.
@@ -111,4 +111,4 @@ PipelineBridge::setMiddlewareAdapter(
 );
 ```
 
-See [PsrStubs](../../blob/main/Tests/Stub/PsrStubs.php) file to learn more & [BridgeTest::testPSRBridge()](../../blob/main/Tests/BridgeTest.php) method to learn how it is implemented.
+See [PsrStubs](../blob/main/Tests/Stub/PsrStubs.php) file to learn more & [BridgeTest::testPSRBridge()](../blob/main/Tests/BridgeTest.php) method to learn how it is implemented.

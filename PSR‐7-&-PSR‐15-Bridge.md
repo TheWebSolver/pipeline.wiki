@@ -43,7 +43,7 @@ class MainHandler implements RequestHandlerInterface {
 			->sealWith( fallback: static fn(Throwable $e): ResponseInterface => (new NotFoundResponse()))
 			->thenReturn();
 
-		return ($this->fallback)($request, $response);
+		return $response instanceof NotFoundResponse ? $response : ($this->fallback)($request, $response);
 	}
 }
 ```

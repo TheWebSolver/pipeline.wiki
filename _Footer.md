@@ -1,1 +1,1 @@
-![pipeline](https://github.com/TheWebSolver/pipeline/assets/48177731/b44f84e8-198d-415d-b779-4755044a14e8)
+<img width="2500" alt="pipeline@2x" src="https://github.com/TheWebSolver/pipeline/assets/48177731/20a5020a-5906-4619-8430-6026e1169e18">

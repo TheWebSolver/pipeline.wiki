@@ -1,1 +1,1 @@
-![banner](https://github.com/TheWebSolver/pipeline/assets/48177731/21f2c49c-66fb-461f-88bb-2c25c5da21f4)
+![pipeline](https://github.com/TheWebSolver/pipeline/assets/48177731/b44f84e8-198d-415d-b779-4755044a14e8)

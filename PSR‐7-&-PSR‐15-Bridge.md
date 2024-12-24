@@ -181,7 +181,8 @@ It is designed in a similar way as described in [Decoration Based Request Handle
 
 ### Adapter
 
-**Removed in v2**
+***Removed in v2***
+
 Sometimes, your app might be using the `Request/Middleware/Response` design system but may not be compatible with PSR-15 implementation. In such cases, Pipeline Bridge also accepts a Middleware Adapter that follows the same design and/or signature. This middleware adapter also accepts a Closure instance that has the same method signature.
 
 > Here, incompatible means covariance/contravariance issue, completely different parameter type hinting, and/or return type hinting. But it has the exact same number of parameters: `$request` & `$handler`.
